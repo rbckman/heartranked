@@ -299,7 +299,7 @@ def stopflood(ip,referer):
     savejson('r/stopflood/'+ip, thedict)
     try:
         latest = time.time() - t
-        print(latest)
+        #print(latest)
     except:
         latest = 10
         pass
@@ -905,7 +905,7 @@ def visitorlog():
         try:
             country = ''
             country = os.popen('geoiplookup '+ip).read()
-            print(country)
+            #print(country)
             if country != '':
                 countrycode = country.split(':')[1].split(',')[0].lower().strip()
                 country = country.split(':')[1].split(',')[1].strip()
@@ -938,7 +938,7 @@ def getvisitors():
         for i in v:
             visit=loadjson('r/visitors/'+i)
             visitors.append(visit)
-            print(visit)
+            #print(visit)
     total=len(os.listdir(basedir+'r/visitors/'))
     unique=[]
     for i in visitors:
@@ -985,7 +985,7 @@ def getlikes(postid, user):
     os.makedirs(basedir+'p/posts/'+postid+'/hearts/',exist_ok=True)
     try:
         l=len(os.listdir(basedir+'p/posts/'+postid+'/hearts/'))
-        print(os.listdir(basedir+'p/posts/'+postid+'/hearts/'))
+        #print(os.listdir(basedir+'p/posts/'+postid+'/hearts/'))
     except:
         l=0
     if user != None:
@@ -1023,7 +1023,7 @@ def getcombines(postid):
         l=len(os.listdir(basedir+'p/posts/'+postid+'/combos/'))
     except:
         l=0
-    print(postid)
+    #print(postid)
     if int(l) > 0:
         return "⚭ " + str(l)
     else:
@@ -1099,7 +1099,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1112,7 +1112,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1125,7 +1125,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1138,7 +1138,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1163,7 +1163,7 @@ def getfeed():
         for p in posts:
             p=p[0]
             #check modtime here day
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1176,7 +1176,7 @@ def getfeed():
         for p in posts:
             p=p[0]
             #check modtime here day
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1189,7 +1189,7 @@ def getfeed():
         for p in posts:
             p=p[0]
             #check modtime here day
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1202,7 +1202,7 @@ def getfeed():
         for p in posts:
             p=p[0]
             #check modtime here day
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1226,7 +1226,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1239,7 +1239,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1252,7 +1252,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1265,7 +1265,7 @@ def getfeed():
         for p in posts:
             #check modtime here day
             p=p[1]
-            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/meta')
+            lastupdate = os.path.getmtime(basedir+'p/posts/'+p+'/intro')
             if datetime.datetime.fromtimestamp(lastupdate) > one_day_before:
                 l=loadjson('p/posts/'+p+'/meta')
                 if usr=='':
@@ -1328,7 +1328,7 @@ def getcombofeed(show):
 def userimage(user):
     usrimg = ''
     i = staticdir+'users/'+user+'/images/thumb/'+user
-    print(i)
+    #print(i)
     if os.path.isfile(i+'.jpeg'):
         usrimg='static/users/'+user+'/images/thumb/'+user+'.jpeg'
     elif os.path.isfile(i+'.jpg'):
@@ -1349,9 +1349,9 @@ class heartranked:
         siterendered=formattime()
         visitorlog()
         visitors, total, unique = getvisits()
-        print(visitors)
-        print(str(total))
-        print(str(unique))
+        #print(visitors)
+        #print(str(total))
+        #print(str(unique))
         searchform = self.form()
         bildpersida = 1000
         session.search = ''
